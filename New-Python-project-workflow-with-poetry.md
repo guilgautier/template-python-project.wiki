@@ -1,5 +1,3 @@
-# New Python project workflow with poetry
-
 - [New Python project workflow with poetry](#new-python-project-workflow-with-poetry)
   - [Initialization](#initialization)
     - [Initialize the project](#initialize-the-project)
@@ -63,6 +61,7 @@ git status
 poetry config virtualenvs.in-project true --local
 code poetry.toml
 git status
+git add poetry.toml
 git commit -m "poetry: configure local virtual environment"
 ```
 
@@ -79,13 +78,14 @@ poetry shell
 code pyproject.toml
 poetry install  # --no-dev
 code poetry.lock
+git add ...
 git commit -m "poetry: install package in editable mode"
 ```
 
 ### Check that your package is available
 
 ```bash
-python
+poetry run python
 ```
 
 ```python
@@ -178,8 +178,8 @@ IF TESTS PASS
 
 ```bash
 git status
-git add docs
-git commit -m "docs: initialize documentation with sphinx"
+git add ...
+git commit -m "tests: new feature addition"
 ```
 
 ## Documentation
