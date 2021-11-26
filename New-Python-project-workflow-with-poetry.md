@@ -111,17 +111,15 @@ Any trouble? (:
 poetry run pytest
 ```
 
-### (Force) pytest update
-
-```language
-poetry remove pytest --dev
-poetry add pytest --dev
-```
-
 ### Configure pytest
+
+Configuration from [`pyproject.toml` requires `pytest>=6.0`](https://docs.pytest.org/en/6.2.x/customize.html?highlight=pyproject#pyproject-toml)
 
 ```bash
 # pyproject.toml
+[tool.poetry.dev-dependencies]
+pytest = "^6.0"
+
 [tool.pytest.ini_options]
 minversion = "6.0"
 addopts = "-ra -q -vv"
@@ -129,6 +127,7 @@ testpaths = ["tests"]
 ```
 
 ```bash
+poetry update
 poetry run pytest
 ```
 
