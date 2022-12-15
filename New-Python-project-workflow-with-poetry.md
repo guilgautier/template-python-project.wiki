@@ -41,10 +41,10 @@ cd PATH
 poetry new my-project --src --name my-package
 cd my-project
 code .
-tree
+# tree
 ```
 
-### Initialize git
+### Initialize version control with git
 
 ```bash
 git init
@@ -76,7 +76,7 @@ poetry shell
 
 ```bash
 code pyproject.toml
-poetry install  # --no-dev
+poetry install
 code poetry.lock
 git add ...
 git commit -m "poetry: install package in editable mode"
@@ -108,6 +108,8 @@ Any trouble? (:
 ## Testing
 
 ```bash
+poetry add pytest --group dev
+poetry install --only dev
 poetry run pytest
 ```
 
@@ -117,7 +119,7 @@ Configuration from [`pyproject.toml` requires `pytest>=6.0`](https://docs.pytest
 
 ```bash
 # pyproject.toml
-[tool.poetry.dev-dependencies]
+[tool.poetry.group.dev.dependencies]
 pytest = "^6.0"
 
 [tool.pytest.ini_options]
@@ -183,24 +185,36 @@ git commit -m "tests: new feature addition"
 
 ## Documentation
 
-### Add documentation dependencies as extras
+### Create an optional documentation group of dependencies
 
 ```bash
-poetry add sphinx --optional
+poetry add sphinx --group docs
 code pyproject.toml
 ```
 
 ```bash
 # pyproject.toml
-[tool.poetry.extras]
-docs = ["Sphinx"]
+[tool.poetry.group.docs.dependencies]
+Sphinx = { version = "^4.0.3" }
 ```
 
-### Install extras documentation dependencies
+Add an optional section and flag above the previous section
+
+```bash
+# pyproject.toml
+[tool.poetry.group.docs]
+optional = true
+
+[tool.poetry.group.docs.dependencies]
+Sphinx = { version = "^4.0.3" }
+```
+
+### Install optional documentation dependencies
 
 ```bash
 # poetry update
-poetry install -E docs
+poetry install --with docs
+# poetry install --only docs
 poetry run sphinx-quickstart docs
 ```
 
